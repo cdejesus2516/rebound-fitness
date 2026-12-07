@@ -50,7 +50,7 @@
   }
   if (mapsUrl) externalLink(byId("google-reviews-link"), mapsUrl);
   if (writeUrl) {
-    byId("share-review").textContent = "Write a Google review ↗";
+    byId("share-review").textContent = "Write a review";
     externalLink(byId("share-review"), writeUrl);
   }
   if (mapsUrl || writeUrl) section.dataset.reviewState = "linked";
@@ -66,7 +66,7 @@
     const notice = element("aside", "reviews-preview-notice");
     notice.setAttribute("aria-label", "Sample reviews preview");
     const noticeCopy = element("div");
-    noticeCopy.append(element("strong", "", "DEMO PREVIEW"), element("p", "", "These three reviews and their ratings are fictional examples. Google reviews are not connected."));
+    noticeCopy.append(element("strong", "", "Preview"), element("span", "", "3 fictional reviews. Google is not connected."));
     const exit = element("a", "", "Exit preview");
     const exitUrl = new URL(window.location.href);
     exitUrl.searchParams.delete("preview");
@@ -81,8 +81,8 @@
       button.addEventListener("click", () => status("This is a demo. This button will open ReBound's Google review page after it is connected."));
       byId(id).replaceWith(button);
     }
-    previewButton("share-review", "button preview-action", "Write a Google review");
-    previewButton("google-reviews-link", "reviews-link preview-action", "Read reviews on Google");
+    previewButton("share-review", "button preview-action", "Write a review");
+    previewButton("google-reviews-link", "reviews-link preview-action", "See Google reviews");
     renderPlace({
       rating: 5,
       userRatingCount: 3,
@@ -133,7 +133,7 @@
     const name = element(authorUrl ? "a" : "strong", "", author.displayName || "Google reviewer");
     if (authorUrl) externalLink(name, authorUrl);
     identity.append(name);
-    if (review.relativePublishTimeDescription) identity.append(element("span", "review-date", review.relativePublishTimeDescription));
+    if (!isPreview && review.relativePublishTimeDescription) identity.append(element("span", "review-date", review.relativePublishTimeDescription));
     heading.append(identity);
     card.append(heading);
     if (typeof review.rating === "number" && review.rating >= 1 && review.rating <= 5) card.append(stars(review.rating));
@@ -145,7 +145,7 @@
     const links = element("div", "review-card-links");
     const reviewUrl = isPreview ? "" : safeUrl(review.googleMapsURI) || mapsUrl;
     if (reviewUrl) {
-      const source = element("a", "", "View on Google Maps ↗");
+      const source = element("a", "", "View on Google Maps");
       externalLink(source, reviewUrl);
       links.append(source);
     }
@@ -155,7 +155,6 @@
       externalLink(flag, flagUrl);
       links.append(flag);
     }
-    if (isPreview) links.append(element("span", "review-sample-label", "Sample review - for illustration only"));
     card.append(links);
     return card;
   }
@@ -173,7 +172,7 @@
       summary.append(element("strong", "", place.rating.toFixed(1)), stars(place.rating));
       if (Number.isInteger(place.userRatingCount) && place.userRatingCount >= 0) {
         const count = place.userRatingCount;
-        summary.append(element("span", "", isPreview ? `Example rating from ${count} sample reviews` : `Based on ${count.toLocaleString()} Google ${count === 1 ? "review" : "reviews"}`));
+        summary.append(element("span", "", isPreview ? `${count} sample reviews` : `Based on ${count.toLocaleString()} Google ${count === 1 ? "review" : "reviews"}`));
       }
     }
     summary.hidden = !hasRating;
@@ -191,9 +190,9 @@
     byId("google-reviews").hidden = false;
     section.dataset.reviewState = isPreview ? "preview" : reviews.length ? "ready" : "empty";
     if (isPreview) {
-      byId("google-reviews-title").textContent = "How three reviews will look";
+      byId("google-reviews-title").textContent = "Sample client reviews";
       section.querySelector(".google-attribution").hidden = true;
-      byId("review-order").textContent = "Layout simulation only. Real Google reviews will appear here once connected.";
+      byId("review-order").hidden = true;
     }
     status(reviews.length ? "" : "No written reviews are available here yet. You can visit ReBound on Google or share your experience.");
   }
