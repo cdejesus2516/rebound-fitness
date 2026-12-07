@@ -134,3 +134,34 @@ footer { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2rem; border-
 .preview-action.reviews-link { background: transparent; color: inherit; padding-inline: 0; text-decoration: underline; font-weight: 650; }
 .preview-action:focus-visible { outline: 3px solid #60aaff; outline-offset: 5px; }
 @media (max-width: 510px) { .reviews-preview-notice { align-items: flex-start; } }
+
+.main-nav{align-items:center;gap:.45rem clamp(.65rem,1.4vw,1.15rem)}
+.main-nav a{font-size:.9rem;font-weight:650;padding:.5rem 0}
+.main-nav a[aria-current="page"]{color:var(--coral);text-decoration:underline;text-underline-offset:.35rem}
+.main-nav .nav-cta{padding:.55rem .85rem;border:1px solid var(--coral);border-radius:.35rem}
+.page-intro{padding-block:clamp(2.5rem,6vw,5rem)}
+.page-intro h1{font-size:clamp(2.7rem,6.5vw,5.5rem);max-width:16ch;overflow-wrap:anywhere}
+.page-intro>p:last-child{max-width:60ch;font-size:1.15rem;color:var(--muted)}
+.content-section,.offer-section,.final-cta{padding-block:clamp(2.5rem,6vw,5rem)}
+.content-section.tight{padding-top:1rem}
+.content-section h2,.offer-section h2,.final-cta h2{font-size:clamp(2rem,4.5vw,3.5rem);max-width:20ch}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.service-card{min-width:0;display:flex;flex-direction:column;padding:clamp(1.1rem,3vw,1.75rem);border:1px solid #ffffff26;border-radius:.6rem;background:#1b2029;overflow-wrap:anywhere}
+.service-card h3{line-height:1.2}
+.service-card>p:not(.card-tag){color:var(--muted);margin-bottom:1.25rem}
+.card-tag{font-size:.75rem;letter-spacing:.1em;font-weight:800;color:var(--coral);margin:0 0 1rem}
+.card-link{font-weight:750;text-underline-offset:.25em}
+.service-card .card-link{margin-top:auto;color:var(--coral)}
+.offer-section,.home-coach,.final-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.offer-price{background:#20382b;border:1px solid #52725b;padding:clamp(1.5rem,4vw,2.5rem);border-radius:.6rem}
+.offer-price strong{font-size:clamp(3rem,7vw,5rem);color:#c1efa9;line-height:1}
+.offer-price .card-tag{color:#c1efa9}
+.home-coach img{display:block;width:100%;max-width:300px;height:auto;border-radius:.6rem;justify-self:center}
+.home-coach{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.final-cta .button{justify-self:end}
+.faq-list{padding-bottom:2rem}
+.faq-list details{border-bottom:1px solid #ffffff26;padding:1.2rem 0}
+.faq-list summary{cursor:pointer;font-size:1.1rem;font-weight:750}
+.faq-list p{color:var(--muted);max-width:70ch}
+@media(max-width:950px){header .main-nav{width:100%}}
+@media(max-width:700px){.service-grid{grid-template-columns:1fr}.offer-section,.home-coach,.final-cta{grid-template-columns:1fr}.final-cta .button{justify-self:start}.main-nav{gap:.2rem .85rem}.main-nav a{font-size:.85rem;min-height:40px;display:inline-flex;align-items:center}}
