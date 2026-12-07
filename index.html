@@ -6,6 +6,14 @@
 <meta name="description" content="ReBound offers personalized fitness, nutrition, and wellness coaching in Summerville, South Carolina. Reach out to set up an intro session.">
 <link rel="icon" href="./assets/logo.png">
 <link rel="stylesheet" href="./style.css?v=layout-5">
+<style>
+  .client-stories-placeholder { margin-top: 1.5rem; }
+  .client-stories-placeholder > p { margin: 0 0 1rem; color: #555961; }
+  .client-stories-placeholder .review-card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .client-stories-placeholder .review-card p { margin: 0; color: #555961; }
+  #testimonials[data-review-state="ready"] .client-stories-placeholder,
+  #testimonials[data-review-state="preview"] .client-stories-placeholder { display: none; }
+</style>
 <script src="./reviews-config.js?v=1" defer></script>
 <script src="./reviews.js?v=4" defer></script>
 <title>ReBound Fitness | Summerville, SC</title>
@@ -95,6 +103,14 @@
           <h2 id="testimonials-title">The ReBound experience.</h2>
         </div>
         <a id="google-reviews-link" class="reviews-link" hidden>See Google reviews</a>
+      </div>
+      <div class="client-stories-placeholder" aria-labelledby="client-stories-title">
+        <p id="client-stories-title">Client stories are coming soon. Tell us about your experience with ReBound.</p>
+        <div class="review-cards">
+          <article class="review-card"><h3>Fitness &amp; training</h3><p>How has your training helped you work toward your goals?</p></article>
+          <article class="review-card"><h3>Nutrition coaching</h3><p>What changes have helped you build healthier habits?</p></article>
+          <article class="review-card"><h3>Wellness &amp; lifestyle</h3><p>What progress are you proud of in your everyday life?</p></article>
+        </div>
       </div>
       <div id="google-reviews" class="google-reviews" hidden>
         <div class="reviews-summary">
