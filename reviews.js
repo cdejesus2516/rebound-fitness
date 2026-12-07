@@ -55,24 +55,20 @@
   }
   if (mapsUrl || writeUrl) section.dataset.reviewState = "linked";
 
-  // Explicit opt-in layout demo. Never shown on the normal website or sent to Google.
+  // Share one testimonial renderer across the preview and the public site.
+  // Clearly identified fictional samples are replaced by genuine Google reviews when configured.
   const preview = new URLSearchParams(window.location.search).get("preview") === "reviews";
-  if (preview) {
-    mapsUrl = "";
-    const robots = element("meta");
-    robots.name = "robots";
-    robots.content = "noindex, nofollow";
-    document.head.append(robots);
-
-    function previewButton(id, className, label) {
-      const button = element("button", className, label);
-      button.type = "button";
-      button.id = id;
-      button.addEventListener("click", () => status("This is a demo. This button will open ReBound's Google review page after it is connected."));
-      byId(id).replaceWith(button);
+  const configured = config.enabled === true && !!placeId && !!cleanString(config.apiKey) && !!safeUrl(config.termsUrl, true) && !!safeUrl(config.privacyUrl, true);
+  if (preview || !configured) {
+    if (preview) {
+      const robots = element("meta");
+      robots.name = "robots";
+      robots.content = "noindex, nofollow";
+      document.head.append(robots);
     }
-    previewButton("share-review", "button preview-action", "Write a review");
-    previewButton("google-reviews-link", "reviews-link preview-action", "See Google reviews");
+    const notice = element("p", "reviews-status", "Sample testimonials — fictional examples only, not actual customer reviews.");
+    notice.style.margin = "0 0 1rem";
+    byId("google-reviews").prepend(notice);
     renderPlace({
       rating: 5,
       userRatingCount: 3,
@@ -123,7 +119,8 @@
     const name = element(authorUrl ? "a" : "strong", "", author.displayName || "Google reviewer");
     if (authorUrl) externalLink(name, authorUrl);
     identity.append(name);
-    if (!isPreview && review.relativePublishTimeDescription) identity.append(element("span", "review-date", review.relativePublishTimeDescription));
+    if (isPreview) identity.append(element("span", "review-date", "Fictional example"));
+    else if (review.relativePublishTimeDescription) identity.append(element("span", "review-date", review.relativePublishTimeDescription));
     heading.append(identity);
     card.append(heading);
     if (typeof review.rating === "number" && review.rating >= 1 && review.rating <= 5) card.append(stars(review.rating));
@@ -159,7 +156,7 @@
     summary.replaceChildren();
     const hasRating = typeof place.rating === "number" && place.rating >= 1 && place.rating <= 5;
     if (hasRating) {
-      summary.append(element("strong", "", place.rating.toFixed(1)), stars(place.rating));
+      summary.append(element("strong", "", isPreview ? `${place.rating.toFixed(1)} sample rating` : place.rating.toFixed(1)), stars(place.rating));
       if (Number.isInteger(place.userRatingCount) && place.userRatingCount >= 0) {
         const count = place.userRatingCount;
         summary.append(element("span", "", isPreview ? `${count} sample reviews` : `Based on ${count.toLocaleString()} Google ${count === 1 ? "review" : "reviews"}`));
