@@ -6,7 +6,7 @@ All connection settings are in `reviews-config.js`. Do not use another business'
 
 ## Three-review layout preview
 
-Open `https://cdejesus2516.github.io/rebound-fitness/?preview=reviews#testimonials` to see three fictional example reviews. A compact notice identifies the fictional content; each reviewer is labeled as a sample client, and the rating is labeled as based on sample reviews. The preview uses no Google logo or real-review claims, makes no Google API requests, and marks the page `noindex, nofollow`. The simulated Google buttons explain that the connection is still pending. **Exit preview** returns to the normal website. This is an opt-in layout simulation; visitors to the normal URL never see the samples.
+Open `https://cdejesus2516.github.io/rebound-fitness/?preview=reviews#testimonials` to see three fictional example reviews. Each reviewer is labeled as a sample client, and the rating is labeled as based on sample reviews. The preview uses no Google logo or real-review claims, makes no Google API requests, and marks the page `noindex, nofollow`. The simulated Google buttons explain that the connection is still pending. This is an opt-in layout simulation; visitors to the normal URL never see the samples.
 
 ## 1. Connect the buttons (no API or billing required)
 

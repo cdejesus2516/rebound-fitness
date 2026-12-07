@@ -63,16 +63,6 @@
     robots.name = "robots";
     robots.content = "noindex, nofollow";
     document.head.append(robots);
-    const notice = element("aside", "reviews-preview-notice");
-    notice.setAttribute("aria-label", "Sample reviews preview");
-    const noticeCopy = element("div");
-    noticeCopy.append(element("strong", "", "Preview"), element("span", "", "3 fictional reviews. Google is not connected."));
-    const exit = element("a", "", "Exit preview");
-    const exitUrl = new URL(window.location.href);
-    exitUrl.searchParams.delete("preview");
-    exit.href = exitUrl.href;
-    notice.append(noticeCopy, exit);
-    section.querySelector(".testimonials-inner").prepend(notice);
 
     function previewButton(id, className, label) {
       const button = element("button", className, label);
