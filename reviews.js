@@ -55,6 +55,46 @@
   }
   if (mapsUrl || writeUrl) section.dataset.reviewState = "linked";
 
+  // Explicit opt-in layout demo. Never shown on the normal website or sent to Google.
+  const preview = new URLSearchParams(window.location.search).get("preview") === "reviews";
+  if (preview) {
+    mapsUrl = "";
+    const robots = element("meta");
+    robots.name = "robots";
+    robots.content = "noindex, nofollow";
+    document.head.append(robots);
+    const notice = element("aside", "reviews-preview-notice");
+    notice.setAttribute("aria-label", "Sample reviews preview");
+    const noticeCopy = element("div");
+    noticeCopy.append(element("strong", "", "DEMO PREVIEW"), element("p", "", "These three reviews and their ratings are fictional examples. Google reviews are not connected."));
+    const exit = element("a", "", "Exit preview");
+    const exitUrl = new URL(window.location.href);
+    exitUrl.searchParams.delete("preview");
+    exit.href = exitUrl.href;
+    notice.append(noticeCopy, exit);
+    section.querySelector(".testimonials-inner").prepend(notice);
+
+    function previewButton(id, className, label) {
+      const button = element("button", className, label);
+      button.type = "button";
+      button.id = id;
+      button.addEventListener("click", () => status("This is a demo. This button will open ReBound's Google review page after it is connected."));
+      byId(id).replaceWith(button);
+    }
+    previewButton("share-review", "button preview-action", "Write a Google review");
+    previewButton("google-reviews-link", "reviews-link preview-action", "Read reviews on Google");
+    renderPlace({
+      rating: 5,
+      userRatingCount: 3,
+      reviews: [
+        { rating: 5, authorAttribution: { displayName: "Sample client 1" }, relativePublishTimeDescription: "Fictional example", text: "Andrew helped me feel more comfortable getting started. The sessions fit my goals, and I always knew what to work on next." },
+        { rating: 5, authorAttribution: { displayName: "Sample client 2" }, relativePublishTimeDescription: "Fictional example", text: "I like having a plan I can actually follow. The check-ins help me stay consistent, even when my week gets busy." },
+        { rating: 5, authorAttribution: { displayName: "Sample client 3" }, relativePublishTimeDescription: "Fictional example", text: "Supportive, encouraging, and easy to talk to. ReBound makes working on my fitness feel approachable." },
+      ],
+    }, true);
+    return;
+  }
+
   // No SDK, tracking requests, sample reviews, or ratings in the unconnected state.
   const termsUrl = safeUrl(config.termsUrl, true);
   const privacyUrl = safeUrl(config.privacyUrl, true);
@@ -74,7 +114,7 @@
     return node;
   }
 
-  function renderReview(review) {
+  function renderReview(review, isPreview = false) {
     const card = element("article", "review-card");
     const author = review.authorAttribution || {};
     const heading = element("div", "review-author");
@@ -103,7 +143,7 @@
       card.append(quote);
     }
     const links = element("div", "review-card-links");
-    const reviewUrl = safeUrl(review.googleMapsURI) || mapsUrl;
+    const reviewUrl = isPreview ? "" : safeUrl(review.googleMapsURI) || mapsUrl;
     if (reviewUrl) {
       const source = element("a", "", "View on Google Maps ↗");
       externalLink(source, reviewUrl);
@@ -115,11 +155,12 @@
       externalLink(flag, flagUrl);
       links.append(flag);
     }
+    if (isPreview) links.append(element("span", "review-sample-label", "Sample review - for illustration only"));
     card.append(links);
     return card;
   }
 
-  function renderPlace(place) {
+  function renderPlace(place, isPreview = false) {
     const returnedUrl = googleUrl(place.googleMapsURI);
     if (returnedUrl) {
       mapsUrl = returnedUrl;
@@ -132,12 +173,12 @@
       summary.append(element("strong", "", place.rating.toFixed(1)), stars(place.rating));
       if (Number.isInteger(place.userRatingCount) && place.userRatingCount >= 0) {
         const count = place.userRatingCount;
-        summary.append(element("span", "", `Based on ${count.toLocaleString()} Google ${count === 1 ? "review" : "reviews"}`));
+        summary.append(element("span", "", isPreview ? `Example rating from ${count} sample reviews` : `Based on ${count.toLocaleString()} Google ${count === 1 ? "review" : "reviews"}`));
       }
     }
     summary.hidden = !hasRating;
     const reviews = Array.isArray(place.reviews) ? place.reviews : [];
-    byId("review-cards").replaceChildren(...reviews.map(renderReview));
+    byId("review-cards").replaceChildren(...reviews.map((review) => renderReview(review, isPreview)));
     byId("review-order").hidden = reviews.length === 0;
     const attributions = byId("review-attributions");
     attributions.replaceChildren();
@@ -148,7 +189,12 @@
       attributions.append(credit);
     }
     byId("google-reviews").hidden = false;
-    section.dataset.reviewState = reviews.length ? "ready" : "empty";
+    section.dataset.reviewState = isPreview ? "preview" : reviews.length ? "ready" : "empty";
+    if (isPreview) {
+      byId("google-reviews-title").textContent = "How three reviews will look";
+      section.querySelector(".google-attribution").hidden = true;
+      byId("review-order").textContent = "Layout simulation only. Real Google reviews will appear here once connected.";
+    }
     status(reviews.length ? "" : "No written reviews are available here yet. You can visit ReBound on Google or share your experience.");
   }
 

@@ -4,6 +4,10 @@ The testimonial section is live-ready and intentionally unconnected. It invites 
 
 All connection settings are in `reviews-config.js`. Do not use another business's reviews, including Summerville Dance Academy's profile.
 
+## Three-review layout preview
+
+Open `https://cdejesus2516.github.io/rebound-fitness/?preview=reviews#testimonials` to see three fictional example reviews. The preview is labeled throughout, uses no Google logo or real-review claims, makes no Google API requests, and marks the page `noindex, nofollow`. The simulated Google buttons explain that the connection is still pending. **Exit preview** returns to the normal website. This is an opt-in layout simulation; visitors to the normal URL never see the samples.
+
 ## 1. Connect the buttons (no API or billing required)
 
 Confirm ReBound's Google Business Profile. Add its `placeId`, or provide its `mapsUrl` and official `writeReviewUrl` from Google's **Ask for reviews** feature. A Place ID generates both links automatically. A share URL alone does not identify the Place ID for API access.
