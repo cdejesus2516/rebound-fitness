@@ -70,12 +70,9 @@
     notice.style.margin = "0 0 1rem";
     byId("google-reviews").prepend(notice);
     renderPlace({
-      rating: 5,
-      userRatingCount: 3,
       reviews: [
-        { rating: 5, authorAttribution: { displayName: "Sample client 1" }, relativePublishTimeDescription: "Fictional example", text: "Andrew helped me feel more comfortable getting started. The sessions fit my goals, and I always knew what to work on next." },
-        { rating: 5, authorAttribution: { displayName: "Sample client 2" }, relativePublishTimeDescription: "Fictional example", text: "I like having a plan I can actually follow. The check-ins help me stay consistent, even when my week gets busy." },
-        { rating: 5, authorAttribution: { displayName: "Sample client 3" }, relativePublishTimeDescription: "Fictional example", text: "Supportive, encouraging, and easy to talk to. ReBound makes working on my fitness feel approachable." },
+        { authorAttribution: { displayName: "Sample client 1" }, relativePublishTimeDescription: "Fictional example", text: "Andrew helped me feel more comfortable getting started. The sessions fit my goals, and I always knew what to work on next." },
+        { authorAttribution: { displayName: "Sample client 2" }, relativePublishTimeDescription: "Fictional example", text: "I like having a plan I can actually follow. The check-ins help me stay consistent, even when my week gets busy." },
       ],
     }, true);
     return;
@@ -119,7 +116,7 @@
     const name = element(authorUrl ? "a" : "strong", "", author.displayName || "Google reviewer");
     if (authorUrl) externalLink(name, authorUrl);
     identity.append(name);
-    if (isPreview) identity.append(element("span", "review-date", "Fictional example"));
+    if (isPreview) identity.append(element("span", "review-date", "Sample testimonial · Fictional example"));
     else if (review.relativePublishTimeDescription) identity.append(element("span", "review-date", review.relativePublishTimeDescription));
     heading.append(identity);
     card.append(heading);
@@ -177,6 +174,8 @@
     byId("google-reviews").hidden = false;
     section.dataset.reviewState = isPreview ? "preview" : reviews.length ? "ready" : "empty";
     if (isPreview) {
+      byId("review-cards").style.gridTemplateColumns = "minmax(0, 1fr)";
+      section.querySelector(".reviews-summary").hidden = true;
       byId("google-reviews-title").textContent = "Sample client reviews";
       section.querySelector(".google-attribution").hidden = true;
       byId("review-order").hidden = true;
